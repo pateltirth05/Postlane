@@ -26,3 +26,17 @@ export const endPoint=async(req,res)=>{
     });
     }
 }
+export const getAllendpoint=async(req,res)=>{
+    try {
+        const userId=req.user.id
+
+        const result=await pool.query("SELECT id,name,url,enabled,created_at from endpoints where user_id=$1 ORDER BY created_at DESC",[userId])
+        res.status(200).json({success:true,message:"Feched Successfully",data:result.rows})
+    } catch (error) {
+         console.error( error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error"
+    });
+    }
+}
