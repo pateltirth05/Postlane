@@ -5,7 +5,7 @@ import authrouter from "./routes/authRoute.js"
 import { protect } from './middleware/authMiddleware.js'
 import { apiKey } from './controller/apiKeyController.js'
 import { apikeyMiddleware } from './middleware/apiMiddleware.js'
-import endpointRoutes from "./routes/endpoint.routes.js";
+import endpointRoutes from "./routes/endPointRoute.js";
 const app=express()
 app.use(express.json())
 

@@ -1,6 +1,6 @@
 import express from "express"
-import { apikeyMiddleware } from "../middleware/apiMiddleware"
-import { endPoint } from "../controller/endpointController"
+import { apikeyMiddleware } from "../middleware/apiMiddleware.js"
+import { endPoint } from "../controller/endpointController.js"
 
 const router=express.Router()
 

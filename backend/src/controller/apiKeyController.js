@@ -10,7 +10,10 @@ export const apiKey=async(req,res)=>{
     const userId=req.user.id
     try {
         const result=await pool.query("INSERT INTO api_keys(user_id,key_hash,key_prefix) VALUES ($1,$2,$3) RETURNING id,user_id,key_prefix,created_at",[userId,keyHash,keyPrefix])
-        res.status(201).json({success:true,message:"API key generated successfully. Save it securely; it will not be shown again.",data:result.rows[0]})
+        res.status(201).json({success:true,message:"API key generated successfully. Save it securely; it will not be shown again.",data: {
+    ...result.rows[0],
+    apiKey: apikey
+}})
     } catch (error) {
          console.error( error.message);
 
