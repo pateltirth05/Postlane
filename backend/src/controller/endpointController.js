@@ -65,3 +65,23 @@ export const updateEndpoint=async(req,res)=>{
     }
 
 }
+
+export const deleteEndpoint=async(req,res)=>{
+    const {id}=req.params
+    const customerId=req.user.id
+    try {
+        const query="DELETE FROM endpoints WHERE id=$1 AND user_id=$2 RETURNING id"
+        const result=await pool.query(query,[id,customerId])
+        if(result.rowCount===0)
+        {
+  return res.status(404).json({ success: false, message: "Endpoint not found" });
+}
+return res.status(200).json({success:true,message:"Record Deleted",data:result.rows[0]})
+    } catch (error) {
+         console.error( error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error"
+    });
+    }
+}
