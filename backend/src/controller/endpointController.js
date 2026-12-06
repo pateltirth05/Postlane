@@ -40,3 +40,28 @@ export const getAllendpoint=async(req,res)=>{
     });
     }
 }
+export const updateEndpoint=async(req,res)=>{
+    const {name,url,enabled}=req.body
+    const {id}=req.params
+    const customerId=req.user.id
+    try {
+        if(!name || !url || enabled===undefined)
+        {
+            return res.status(400).json({success:false,message:"Fields should not be empty"})
+        }
+        const query="UPDATE endpoints SET name=$1,url=$2,enabled=$3 WHERE id=$4 AND user_id=$5 RETURNING id,name,url,enabled,created_at"
+        const result=await pool.query(query,[name,url,enabled,id,customerId])
+        if (result.rowCount === 0) {
+  return res.status(404).json({ success: false, message: "Endpoint not found" });
+}
+
+        return res.status(200).json({success:true,message:"Record Updated",data:result.rows[0]})
+    } catch (error) {
+          console.error( error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error"
+    });
+    }
+
+}
