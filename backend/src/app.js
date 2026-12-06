@@ -5,6 +5,7 @@ import authrouter from "./routes/authRoute.js"
 import { protect } from './middleware/authMiddleware.js'
 import { apiKey } from './controller/apiKeyController.js'
 import { apikeyMiddleware } from './middleware/apiMiddleware.js'
+import eventRoutes from "./routes/eventRoute.js"
 import endpointRoutes from "./routes/endPointRoute.js";
 const app=express()
 app.use(express.json())
@@ -23,4 +24,5 @@ app.get("/testapikey", apikeyMiddleware, (req, res) => {
 });
 
 app.use("/api/endpoints", endpointRoutes);
+app.use("/api/events",eventRoutes)
 export default app
