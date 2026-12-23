@@ -1,0 +1,384 @@
+# Postlane Frontend Design Brief
+
+## 1. Product Overview
+
+**Product name:** Postlane
+
+**Tagline:** Webhooks, delivered reliably.
+
+**Description:**
+
+Postlane is a developer-focused webhook delivery platform. Developers can send events to Postlane, configure webhook endpoints, and track webhook delivery status, attempts, and failures through a simple dashboard.
+
+The frontend should communicate reliability, simplicity, and professionalism.
+
+The design should feel like a polished SaaS product, not a college project or generic admin template.
+
+---
+
+## 2. Design Direction
+
+### Visual identity
+
+- Primary background: Pure white (#FFFFFF).
+- Primary brand color: Dark purple (#32165C).
+- Secondary purple: (#56358A).
+- Light purple background: (#F3EFF9).
+- Primary text: Almost black (#17151C).
+- Secondary text: Muted gray (#77727F).
+- Borders: Very light gray (#EAE7EE).
+- Success: Muted green.
+- Error: Muted red.
+
+### Design principles
+
+1. Minimal and clean interface.
+2. White background should dominate.
+3. Dark purple for primary buttons, active navigation, important icons, and selected elements.
+4. Generous whitespace and comfortable spacing.
+5. Slightly larger typography for headings and important information.
+6. Thin borders instead of heavy shadows.
+7. Rounded corners, but avoid excessive pill-shaped elements.
+8. Subtle hover transitions.
+9. Consistent spacing, typography, buttons, and input styles.
+10. Avoid unnecessary gradients, colorful backgrounds, glassmorphism, and decorative animations.
+
+### Typography
+
+Use a modern font such as Inter or Manrope.
+
+- Hero heading: 56–64px on desktop.
+- Page headings: 36–42px.
+- Section headings: 24–30px.
+- Body text: 16–18px.
+- Labels and secondary text: 14–15px.
+
+Typography should be readable and confident, not excessively bold.
+
+---
+
+## 3. Website Structure and Pages
+
+Create the following seven HTML pages.
+
+### Public pages (before login)
+
+**Page 1: index.html (Landing Page)**
+
+This is the public homepage.
+
+Sections:
+
+1. Navbar
+   - Postlane logo and brand name.
+   - Product
+   - Documentation
+   - Login
+   - Get Started button.
+
+2. Hero section
+   - Large heading: "Webhooks, delivered reliably."
+   - Supporting text explaining Postlane.
+   - Primary CTA: "Get Started"
+   - Secondary CTA: "Explore Dashboard"
+   - Minimal product dashboard preview on the right side or below the text.
+
+3. How it works
+   - Send an event.
+   - Postlane queues the delivery.
+   - Your endpoint receives the webhook.
+
+4. Core features
+   - Background delivery.
+   - Automatic retries.
+   - Endpoint management.
+   - Delivery tracking.
+   - API key authentication.
+   - Delivery history.
+
+5. Simple architecture / workflow section.
+
+6. Final CTA section.
+
+7. Footer
+   - Brand and short description.
+   - Product links.
+   - Documentation link.
+   - Copyright.
+
+Keep the landing page short, elegant, and focused. Do not create unnecessary marketing sections.
+
+**Page 2: login.html**
+
+- Minimal login layout.
+- Postlane logo.
+- Welcome back heading.
+- Email input.
+- Password input.
+- Login button.
+- Link to registration.
+- Small footer.
+- Optional subtle product illustration or abstract background detail.
+
+**Page 3: signup.html**
+
+- Minimal registration layout.
+- Create account heading.
+- Full name.
+- Email.
+- Password.
+- Confirm password.
+- Create account button.
+- Link to login.
+- Small footer.
+
+Login and signup should have matching visual styles.
+
+---
+
+### Authenticated pages (after login)
+
+All authenticated pages should share the same dashboard navbar and footer.
+
+The authenticated navigation should contain only:
+
+- Overview
+- Endpoints
+- Events & Deliveries
+- API Keys
+
+Show the user profile/avatar and logout action on the right.
+
+Do not add unnecessary tabs like Analytics, Team, Billing, Integrations, Settings, or Notifications.
+
+**Page 4: dashboard.html (Overview)**
+
+Dashboard heading: "Overview"
+
+Supporting text: "Monitor your webhook activity."
+
+Include:
+
+1. Four summary cards:
+   - Total Events
+   - Successful Deliveries
+   - Failed Deliveries
+   - Active Endpoints
+
+2. Recent activity section:
+   - Event name.
+   - Endpoint.
+   - Status.
+   - Timestamp.
+
+3. A small delivery activity chart or simple visual representation.
+
+4. Quick actions:
+   - Create Endpoint.
+   - View Events.
+   - Generate API Key.
+
+Use realistic sample data for the static design.
+
+**Page 5: endpoints.html**
+
+Heading: "Endpoints"
+
+Supporting text: "Manage the destinations receiving your webhooks."
+
+Include:
+
+- Create Endpoint button.
+- Endpoint list/table.
+- Endpoint name.
+- Destination URL.
+- Enabled/Disabled status.
+- Created date.
+- Actions: View, Edit, Delete.
+- Empty state when no endpoints exist.
+- Minimal create/edit endpoint modal design.
+
+**Page 6: events.html**
+
+Heading: "Events & Deliveries"
+
+Supporting text: "Track every event and its delivery status."
+
+Include:
+
+- Event list/table.
+- Event name.
+- Event ID.
+- Destination endpoint.
+- Delivery status.
+- Number of attempts.
+- Timestamp.
+- Search field.
+- Status filter.
+- Event details panel or modal.
+
+When opening an event, show:
+- Event payload in a formatted JSON code block.
+- Delivery status.
+- Destination URL.
+- Attempt history.
+- HTTP response status.
+- Response time.
+- Error message when failed.
+
+Use clear status labels: Pending, Processing, Success, Failed.
+
+**Page 7: api-keys.html**
+
+Heading: "API Keys"
+
+Supporting text: "Manage the credentials used to connect your applications to Postlane."
+
+Include:
+
+- Generate API Key button.
+- API key list.
+- Key name or prefix.
+- Creation date.
+- Last used information (use illustrative placeholder data).
+- Revoke action.
+- Small security information section.
+
+Design a confirmation modal for revoking a key and a one-time API key display modal with a copy button.
+
+---
+
+## 4. Navigation and UX
+
+### Before login
+
+Navbar:
+- Logo.
+- Product.
+- Documentation.
+- Login.
+- Get Started.
+
+Footer:
+- Brand.
+- Product links.
+- Documentation.
+- Copyright.
+
+### After login
+
+Navbar:
+- Logo.
+- Overview.
+- Endpoints.
+- Events & Deliveries.
+- API Keys.
+- User avatar/profile.
+- Logout.
+
+Footer:
+- Small and minimal.
+- Copyright.
+- Short product tagline.
+
+Do not create a sidebar. Prefer a horizontal navbar with a clean content area.
+
+Navigation must clearly indicate the active page.
+
+---
+
+## 5. HTML and CSS Technical Requirements
+
+These requirements are extremely important.
+
+1. Use plain HTML5 and CSS3 only.
+2. Create separate HTML files for each page.
+3. Create exactly ONE shared CSS file named `style.css`.
+4. Every HTML page must link to the same `style.css`.
+5. Do not create additional CSS files.
+6. Absolutely NO inline CSS.
+7. Do not use `<style>` tags in HTML.
+8. Do not use CSS frameworks such as Bootstrap or Tailwind.
+9. Do not use React, JSX, TypeScript, or frontend frameworks.
+10. Do not use JavaScript for now. Focus on static HTML and CSS design.
+11. Use semantic HTML elements wherever possible: header, nav, main, section, article, footer, table, form, etc.
+12. Avoid class attributes and class-based styling. Prefer semantic element selectors and unique IDs only when necessary.
+13. Do not use hyphens in IDs. Use camelCase for IDs, such as `heroSection` and `eventTable`.
+14. Avoid excessive IDs and avoid duplicating styles.
+15. Keep the CSS organized into clearly labeled sections for typography, layout, navbar, buttons, forms, cards, tables, footer, and responsive behavior.
+16. Reuse the same design patterns across every page.
+17. Use CSS variables in `:root` for the color palette, spacing, typography, and border radius.
+18. Make all pages responsive for desktop, tablet, and mobile.
+19. Use accessible labels, proper heading hierarchy, readable contrast, and visible focus states.
+20. Use realistic sample data instead of Lorem Ipsum.
+
+Important: Since this project will later be converted into React, keep the HTML structure clean, reusable, predictable, and easy to divide into components.
+
+---
+
+## 6. Suggested Folder Structure
+
+postlane-frontend/
+
+├── index.html
+
+├── login.html
+
+├── signup.html
+
+├── dashboard.html
+
+├── endpoints.html
+
+├── events.html
+
+├── api-keys.html
+
+├── style.css
+
+└── assets/
+
+    └── logo.svg
+
+Only one CSS file is allowed.
+
+---
+
+## 7. Design Quality Expectations
+
+The final result should:
+
+- Look like a premium, production-ready developer SaaS platform.
+- Have consistent navbar, footer, buttons, forms, tables, and cards.
+- Use white as the dominant background color.
+- Use dark purple selectively for emphasis.
+- Have large, readable headings.
+- Avoid clutter and unnecessary information.
+- Have consistent alignment and spacing.
+- Work well on mobile and desktop.
+- Use subtle interactions such as hover, focus, and active states.
+
+Avoid generic dashboard templates, excessive cards, oversized shadows, random gradients, too many icons, and unnecessary decorative elements.
+
+---
+
+## 8. Development Instructions
+
+Build the pages in this order:
+
+1. Landing page.
+2. Login and signup.
+3. Shared authenticated navbar and footer.
+4. Dashboard overview.
+5. Endpoints.
+6. Events & Deliveries.
+7. API Keys.
+8. Final responsive styling and consistency review.
+
+Create all seven HTML files and the single shared CSS file.
+
+Do not start React conversion. Do not connect APIs or databases yet.
+
+First focus entirely on the visual design, page structure, consistency, and user experience.
+
+**Final goal:** A beautiful, minimal, white-and-dark-purple Postlane frontend that is easy to convert into React components later.
