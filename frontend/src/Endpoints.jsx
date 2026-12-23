@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from 'react'
+import api from './api/api'
 
 const Endpoints = () => {
     const [activeModel,setActiveModel]=useState(null)
@@ -12,6 +13,23 @@ const Endpoints = () => {
         setActiveModel(null)
         setSelectedEndpoint(null)
     }
+    const [endpoints,setEndpoints]=useState([])
+    const [loading,setLoading]=useState(true)
+    const [error,setError]=useState("")
+
+    useEffect(()=>{
+      const fetchEndpoints=async()=>{
+        try {
+          const response=await api.get("/endpoints")
+          setEndpoints(response.data.data)
+        } catch (error) {
+           setError(err.response?.data?.message || "Failed to fetch endpoints");
+        }finally{
+          setLoading(false)
+        }
+      }
+      fetchEndpoints()
+    },[])
   return (
     <>
     <main>
