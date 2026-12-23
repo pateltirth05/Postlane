@@ -10,9 +10,9 @@ function App() {
     <>
     <h1>Welcome to the React App</h1>
     {/* <Dashboard/> */}
-    {/* <Endpoints/> */}
+    <Endpoints/>
     {/* <Signup/> */}
-    <Login/>
+    {/* <Login/> */}
     </>
   )
 }

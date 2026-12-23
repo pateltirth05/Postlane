@@ -51,19 +51,42 @@ const Endpoints = () => {
 
     <section id="endpointTable" data-panel="flush" aria-label="Endpoint list">
       <table>
+        {loading && <p>Loading endpoints...</p>}
+{error && <p role="alert">{error}</p>}
         <caption hidden>Configured webhook endpoints</caption>
-        <thead><tr><th scope="col">Endpoint</th><th scope="col">Destination URL</th><th scope="col">Status</th><th scope="col">Recent success</th><th scope="col">Last delivery</th><th scope="col">Actions</th></tr></thead>
+        <thead>
+          <tr>
+            <th scope="col">Endpoint</th>
+            <th scope="col">Destination URL</th>
+            <th scope="col">Status</th>
+            <th scope="col">Recent success</th>
+            <th scope="col">Last delivery</th>
+            <th scope="col">Actions</th>
+          </tr></thead>
         <tbody>
-          <tr><td>Orders service<small>Created <time datetime="2026-09-14">Sep 14, 2026</time></small></td><td><code>https://api.acme.io/hooks/orders</code></td><td><mark data-status="success">Enabled</mark></td><td>99.1%</td><td>10:42 AM</td>
-            <td><a href="#editEndpoint">Edit</a><a href="#disableEndpoint">Disable</a><button type="button" data-variant="link">Copy URL</button><a href="#deleteEndpoint" data-tone="danger">Delete</a></td></tr>
-          <tr><td>Billing sync<small>Created <time datetime="2026-09-28">Sep 28, 2026</time></small></td><td><code>https://billing.acme.io/webhooks/stripe</code></td><td><mark data-status="success">Enabled</mark></td><td>98.7%</td><td>10:31 AM</td>
-            <td><a href="#editEndpoint">Edit</a><a href="#disableEndpoint">Disable</a><button type="button" data-variant="link">Copy URL</button><a href="#deleteEndpoint" data-tone="danger">Delete</a></td></tr>
-          <tr><td>CRM webhook<small>Created <time datetime="2026-10-03">Oct 3, 2026</time></small></td><td><code>https://crm.northwind.com/inbound/events</code></td><td><mark data-status="success">Enabled</mark></td><td>82.4%</td><td>10:18 AM</td>
-            <td><a href="#editEndpoint">Edit</a><a href="#disableEndpoint">Disable</a><button type="button" data-variant="link">Copy URL</button><a href="#deleteEndpoint" data-tone="danger">Delete</a></td></tr>
-          <tr><td>Notifications<small>Created <time datetime="2026-10-21">Oct 21, 2026</time></small></td><td><code>https://notify.acme.io/v2/hooks</code></td><td><mark data-status="success">Enabled</mark></td><td>97.9%</td><td>9:44 AM</td>
-            <td><a href="#editEndpoint">Edit</a><a href="#disableEndpoint">Disable</a><button type="button" data-variant="link">Copy URL</button><a href="#deleteEndpoint" data-tone="danger">Delete</a></td></tr>
-          <tr><td>Staging receiver<small>Created <time datetime="2026-11-09">Nov 9, 2026</time></small></td><td><code>https://staging.acme.io/hooks/test</code></td><td><mark data-status="disabled">Disabled</mark></td><td>—</td><td>Nov 28</td>
-            <td><a href="#editEndpoint">Edit</a><a href="#enableEndpoint">Enable</a><button type="button" data-variant="link">Copy URL</button><a href="#deleteEndpoint" data-tone="danger">Delete</a></td></tr>
+          {/* <tr>
+            <td>Orders service<small>Created <time datetime="2026-09-14">Sep 14, 2026</time></small></td>
+            <td><code>https://api.acme.io/hooks/orders</code></td>
+            <td><mark data-status="success">Enabled</mark></td>
+            <td>99.1%</td><td>10:42 AM</td>
+            <td><a href="#editEndpoint">Edit</a>
+            <a href="#disableEndpoint">Disable</a>
+            <button type="button" data-variant="link">Copy URL</button>
+            <a href="#deleteEndpoint" data-tone="danger">Delete</a></td>
+          </tr> */}
+          {endpoints.map((endpoint)=>(
+            <tr key={endpoint.id}>
+              <td>
+                {endpoint.name}
+              <small>Created {new Date(endpoint.created_at).toLocaleDateString()}</small>
+              </td>
+              <td><mark data-status={endpoint.enabled?"success":"disabled"}>{endpoint.enabled ?"Enabled":"Disabled"}</mark>
+              </td>
+              <td>=</td>
+              <td>=</td>
+              <td>=</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </section>
