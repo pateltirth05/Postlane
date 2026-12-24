@@ -12,7 +12,7 @@ function App() {
     {/* <Dashboard/> */}
     <Endpoints/>
     {/* <Signup/> */}
-    <Login/>
+    {/* <Login/> */}
     </>
   )
 }

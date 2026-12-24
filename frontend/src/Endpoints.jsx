@@ -30,6 +30,31 @@ const Endpoints = () => {
       }
       fetchEndpoints()
     },[])
+    const [endpointName, setEndpointName] = useState("");
+const [endpointUrl, setEndpointUrl] = useState("");
+const [endpointSaving, setEndpointSaving] = useState(false);
+
+const handleCreateEndpoint=async(e)=>{
+  e.preventDefault()
+  try {
+    setEndpointSaving(true)
+    await api.post("/endpoints",{
+      name:endpointName,
+      url:endpointUrl
+    })
+    setEndpointName("")
+    setEndpointUrl("")
+    setActiveModel(null)
+    const response=await api.get("/endpoints")
+    setEndpoints(response.data.data)
+  } catch (error) {
+    console.error(
+      err.response?.data?.message || "Failed to create endpoint"
+    );
+  }finally{
+    setEndpointSaving(false)
+  }
+}
   return (
     <>
     <main>
@@ -51,8 +76,6 @@ const Endpoints = () => {
 
     <section id="endpointTable" data-panel="flush" aria-label="Endpoint list">
       <table>
-        {loading && <p>Loading endpoints...</p>}
-{error && <p role="alert">{error}</p>}
         <caption hidden>Configured webhook endpoints</caption>
         <thead>
           <tr>
@@ -64,6 +87,13 @@ const Endpoints = () => {
             <th scope="col">Actions</th>
           </tr></thead>
         <tbody>
+       {loading && <p>Loading endpoints...</p>}
+
+{error && <p role="alert">{error}</p>}
+
+{!loading && !error && endpoints.length === 0 && (
+  <p style={{textAlign:'center'}}>No endpoints found. Create your first endpoint.</p>
+)}
           {/* <tr>
             <td>Orders service<small>Created <time datetime="2026-09-14">Sep 14, 2026</time></small></td>
             <td><code>https://api.acme.io/hooks/orders</code></td>
@@ -108,16 +138,16 @@ const Endpoints = () => {
         <div><h2 id="createEndpointTitle">Create endpoint</h2><p>Choose where Postlane should deliver your events.</p></div>
         <a href="#" aria-label="Close create endpoint">&times;</a>
       </header>
-      <form action="#endpointSaving" method="get">
+      <form onSubmit={handleCreateEndpoint}>
         <p>Postlane sends an HTTP POST request with the event payload as JSON to this URL.</p>
-        <label for="createName"><span>Endpoint name</span><input id="createName" name="name" type="text" placeholder="Orders service" required/></label>
+        <label for="createName"><span>Endpoint name</span><input id="createName" name="name" type="text" value={endpointName} onChange={(e)=>setEndpointName(e.target.value)} placeholder="Orders service" required/></label>
         <label for="createUrl"><span>Destination URL</span>
-          <input id="createUrl" name="url" type="url" placeholder="https://api.example.com/webhooks" aria-describedby="createUrlHint" pattern="https://.*" required/>
+          <input id="createUrl" name="url" type="url" placeholder="https://api.example.com/webhooks" aria-describedby="createUrlHint" value={endpointUrl} onChange={(e)=>setEndpointUrl(e.target.value)} pattern="https://.*" required/>
           <small id="createUrlHint">Must be a valid URL starting with https://</small>
         </label>
         <footer>
          <button type="button" onClick={closeModel}>Cancel</button>
-          <button type="submit">Create endpoint</button>
+          <button type="submit" disabled={endpointSaving}>{endpointSaving ?" Creating...":"Create Endpoint"}</button>
         </footer>
       </form>
     </article>
