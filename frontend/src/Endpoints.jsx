@@ -55,6 +55,52 @@ const handleCreateEndpoint=async(e)=>{
     setEndpointSaving(false)
   }
 }
+const handleEditEndpoint = async (e) => {
+  e.preventDefault();
+
+  try {
+    setEndpointSaving(true);
+console.log({
+  id: selectedEndpoint?.id,
+  name: endpointName,
+  url: endpointUrl,
+});
+    await api.put(`/endpoints/${selectedEndpoint.id}`, {
+      name: endpointName,
+      url: endpointUrl,
+    });
+
+    closeModel();
+
+    const response = await api.get("/endpoints");
+    setEndpoints(response.data.data);
+  } catch (err) {
+    console.error(err.response?.data?.message || err.message);
+  } finally {
+    setEndpointSaving(false);
+  }
+};
+const handleOpenEdit = (endpoint) => {
+   console.log("Selected endpoint:", endpoint);
+  setSelectedEndpoint(endpoint);
+  setEndpointName(endpoint.name);
+  setEndpointUrl(endpoint.url);
+  setActiveModel("edit");
+};
+const handleToggleEndpoint = async () => {
+  try {
+    await api.put(`/endpoints/${selectedEndpoint.id}`, {
+      enabled: !selectedEndpoint.enabled,
+    });
+
+    closeModel();
+
+    const response = await api.get("/endpoints");
+    setEndpoints(response.data.data);
+  } catch (err) {
+    console.error(err.response?.data?.message || err.message);
+  }
+};
   return (
     <>
     <main>
@@ -94,7 +140,7 @@ const handleCreateEndpoint=async(e)=>{
 {!loading && !error && endpoints.length === 0 && (
   <p style={{textAlign:'center'}}>No endpoints found. Create your first endpoint.</p>
 )}
-          {/* <tr>
+          <tr>
             <td>Orders service<small>Created <time datetime="2026-09-14">Sep 14, 2026</time></small></td>
             <td><code>https://api.acme.io/hooks/orders</code></td>
             <td><mark data-status="success">Enabled</mark></td>
@@ -103,18 +149,19 @@ const handleCreateEndpoint=async(e)=>{
             <a href="#disableEndpoint">Disable</a>
             <button type="button" data-variant="link">Copy URL</button>
             <a href="#deleteEndpoint" data-tone="danger">Delete</a></td>
-          </tr> */}
+          </tr>
           {endpoints.map((endpoint)=>(
             <tr key={endpoint.id}>
               <td>
                 {endpoint.name}
               <small>Created {new Date(endpoint.created_at).toLocaleDateString()}</small>
               </td>
+               <td><code>{endpoint.url}</code></td>
               <td><mark data-status={endpoint.enabled?"success":"disabled"}>{endpoint.enabled ?"Enabled":"Disabled"}</mark>
               </td>
               <td>=</td>
               <td>=</td>
-              <td>=</td>
+              <td><a type='button' onClick={()=>handleOpenEdit(endpoint)}>Edit</a>  {}</td>
             </tr>
           ))}
         </tbody>
@@ -136,7 +183,7 @@ const handleCreateEndpoint=async(e)=>{
     <article>
       <header>
         <div><h2 id="createEndpointTitle">Create endpoint</h2><p>Choose where Postlane should deliver your events.</p></div>
-        <a href="#" aria-label="Close create endpoint">&times;</a>
+        <a onClick={closeModel} aria-label="Close create endpoint">&times;</a>
       </header>
       <form onSubmit={handleCreateEndpoint}>
         <p>Postlane sends an HTTP POST request with the event payload as JSON to this URL.</p>
@@ -159,16 +206,16 @@ const handleCreateEndpoint=async(e)=>{
     <article>
       <header>
         <div><h2 id="editEndpointTitle">Edit endpoint</h2><p>Update the name or destination URL. The signing secret is not shown again.</p></div>
-        <a href="#" aria-label="Close edit endpoint">&times;</a>
+        <a onClick={closeModel} aria-label="Close edit endpoint">&times;</a>
       </header>
-      <form action="#editSaving" method="get">
-        <label for="editName"><span>Endpoint name</span><input id="editName" name="name" type="text" value="Orders service" required/></label>
+      <form onSubmit={handleEditEndpoint}>
+        <label for="editName"><span>Endpoint name</span><input id="editName" name="name" type="text" value={endpointName}  onChange={(e)=>setEndpointName(e.target.value)} required/></label>
         <label for="editUrl"><span>Destination URL</span>
-          <input id="editUrl" name="url" type="url" value="https://api.acme.io/hooks/orders" aria-describedby="editUrlHint" pattern="https://.*" required/>
+          <input id="editUrl" name="url" type="url" value={endpointUrl} onChange={(e)=>setEndpointUrl(e.target.value)} aria-describedby="editUrlHint" pattern="https://.*" required/>
           <small id="editUrlHint">Postlane sends HTTP POST requests to this URL.</small>
         </label>
         <footer>
-          <a href="#" role="button" data-variant="secondary">Cancel</a>
+          <a onClick={closeModel} role="button" data-variant="secondary">Cancel</a>
           <button type="submit">Save changes</button>
         </footer>
       </form>
