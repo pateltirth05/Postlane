@@ -1,11 +1,12 @@
 import express from "express"
-import { apikeyMiddleware } from "../middleware/apiMiddleware.js"
+
 import { deleteEndpoint, endPoint, getAllendpoint, updateEndpoint,  } from "../controller/endpointController.js"
+import { protect } from "../middleware/authMiddleware.js"
 
 const router=express.Router()
 
-router.post("/",apikeyMiddleware,endPoint)
-router.get("/",apikeyMiddleware,getAllendpoint)
-router.put("/:id",apikeyMiddleware,updateEndpoint)
-router.delete("/:id",apikeyMiddleware,deleteEndpoint)
+router.post("/",protect,endPoint)
+router.get("/",protect,getAllendpoint)
+router.put("/:id",protect,updateEndpoint)
+router.delete("/:id",protect,deleteEndpoint)
 export default router

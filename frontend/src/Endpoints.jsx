@@ -23,7 +23,7 @@ const Endpoints = () => {
           const response=await api.get("/endpoints")
           setEndpoints(response.data.data)
         } catch (error) {
-           setError(err.response?.data?.message || "Failed to fetch endpoints");
+           setError(error.response?.data?.message || "Failed to fetch endpoints");
         }finally{
           setLoading(false)
         }
